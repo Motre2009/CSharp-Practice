@@ -1,0 +1,26 @@
+﻿<Window x:Class="Bar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Bar"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="stackPanel" HorizontalAlignment="Center" VerticalAlignment="Top" Width="525">
+            <TextBlock Text="How many Progress bar you wan't?" FontWeight="Black" FontSize="24" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+            <TextBox x:Name="textBox" Width="200" Height="50" FontSize="16" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button x:Name="button" Content="Create Progress Bars" Background="Black" Foreground="White" Width="250" Height="50" FontSize="16" Margin="0,0,10,0" Click="Button_Click"/>
+                <Button x:Name="startButton" Content="Start Progress" Background="Black" Foreground="White" Width="250" Height="50" FontSize="16" Margin="0,0,0,0" Click="StartButton_Click"/>
+            </StackPanel>
+
+            <StackPanel x:Name="progressPanel" Margin="0,10,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

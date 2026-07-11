@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocketClient", "SocketClient\SocketClient.csproj", "{CA533FC2-914E-4E60-B106-9B7DAB870BA1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CA533FC2-914E-4E60-B106-9B7DAB870BA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA533FC2-914E-4E60-B106-9B7DAB870BA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA533FC2-914E-4E60-B106-9B7DAB870BA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA533FC2-914E-4E60-B106-9B7DAB870BA1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DB40A6D8-092E-420F-AA88-2E2AC982E738}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,48 @@
+<Window
+    x:Class="SmartHomeController.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SmartHomeController"
+    xmlns:converters="using:SmartHomeController.Converters">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" Spacing="20" x:Name="RootPanel">
+            <StackPanel.Resources>
+                <converters:BoolToTextConverter x:Key="BoolToTextConverter"/>
+                <converters:TemperatureToDescriptionConverter x:Key="TemperatureToDescriptionConverter"/>
+                <converters:DateToDaysLeftConverter x:Key="DateToDaysLeftConverter"/>
+                <converters:TemperatureToStringConverter x:Key="TemperatureToStringConverter"/>
+                <converters:RoomNameToStringConverter x:Key="RoomNameToStringConverter"/>
+                <converters:ModeToStringConverter x:Key="ModeToStringConverter"/>
+            </StackPanel.Resources>
+            <ToggleSwitch 
+                Header="Світло" 
+                IsOn="{Binding IsLightOn, Mode=TwoWay}"/>
+            <TextBlock 
+                Text="{Binding IsLightOn, Mode=OneWay, Converter={StaticResource BoolToTextConverter}}"/>
+            <Slider 
+                Header="Температура (°C)" 
+                Minimum="0" Maximum="40" 
+                Value="{Binding Temperature, Mode=TwoWay}"/>
+            <TextBlock 
+                Text="{Binding Temperature, Mode=OneWay, Converter={StaticResource TemperatureToStringConverter}}"/>
+            <TextBlock 
+                Text="{Binding Temperature, Mode=OneWay, Converter={StaticResource TemperatureToDescriptionConverter}}"/>
+            <TextBox 
+                Header="Назва кімнати" 
+                Text="{Binding RoomName, Mode=TwoWay}"/>
+            <TextBlock 
+                Text="{Binding RoomName, Mode=OneWay, Converter={StaticResource RoomNameToStringConverter}}"/>
+            <DatePicker 
+                Header="Дата обслуговування" 
+                SelectedDate="{Binding NextServiceDate, Mode=TwoWay}"/>
+            <TextBlock 
+                Text="{Binding NextServiceDate, Mode=OneWay, Converter={StaticResource DateToDaysLeftConverter}}"/>
+            <ComboBox 
+                Header="Режим роботи" 
+                ItemsSource="{Binding AvailableModes, Mode=OneWay}" 
+                SelectedItem="{Binding SelectedMode, Mode=TwoWay}"/>
+            <TextBlock 
+                Text="{Binding SelectedMode, Mode=OneWay, Converter={StaticResource ModeToStringConverter}}"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

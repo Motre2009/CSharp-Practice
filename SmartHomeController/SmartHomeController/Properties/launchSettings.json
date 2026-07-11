@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SmartHomeController (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "SmartHomeController (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

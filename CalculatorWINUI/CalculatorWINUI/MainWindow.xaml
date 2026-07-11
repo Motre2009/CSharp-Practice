@@ -1,0 +1,76 @@
+<Window
+    x:Class="CalculatorWINUI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CalculatorWINUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="CalculatorWINUI">
+
+    <Grid Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="PreviousExpression"
+                   Text=""
+                   FontSize="18"
+                   TextAlignment="Right"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Bottom"
+                   Margin="0,0,10,5"
+                   Foreground="Gray"/>
+
+        <TextBlock x:Name="CurrentNumber"
+                   Text="0"
+                   FontSize="40"
+                   FontWeight="Bold"
+                   Grid.Row="1"
+                   TextAlignment="Right"
+                   HorizontalAlignment="Stretch"
+                   Margin="0,0,0,0"/>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            
+            <Button Content="CE" Click="ClearEntry" Grid.Row="0" Grid.Column="0"/>
+            <Button Content="C" Click="ClearAll" Grid.Row="0" Grid.Column="1"/>
+            <Button Content="⌫" Click="DeleteLastChar" Grid.Row="0" Grid.Column="2"/>
+            <Button Content="÷" Click="OperatorClick" Grid.Row="0" Grid.Column="3"/>
+
+            <Button Content="7" Click="NumberClick" Grid.Row="1" Grid.Column="0"/>
+            <Button Content="8" Click="NumberClick" Grid.Row="1" Grid.Column="1"/>
+            <Button Content="9" Click="NumberClick" Grid.Row="1" Grid.Column="2"/>
+            <Button Content="×" Click="OperatorClick" Grid.Row="1" Grid.Column="3"/>
+
+            <Button Content="4" Click="NumberClick" Grid.Row="2" Grid.Column="0"/>
+            <Button Content="5" Click="NumberClick" Grid.Row="2" Grid.Column="1"/>
+            <Button Content="6" Click="NumberClick" Grid.Row="2" Grid.Column="2"/>
+            <Button Content="−" Click="OperatorClick" Grid.Row="2" Grid.Column="3"/>
+
+            <Button Content="1" Click="NumberClick" Grid.Row="3" Grid.Column="0"/>
+            <Button Content="2" Click="NumberClick" Grid.Row="3" Grid.Column="1"/>
+            <Button Content="3" Click="NumberClick" Grid.Row="3" Grid.Column="2"/>
+            <Button Content="+" Click="OperatorClick" Grid.Row="3" Grid.Column="3"/>
+
+            <Button Content="." Click="NumberClick" Grid.Row="4" Grid.Column="0"/>
+            <Button Content="0" Click="NumberClick" Grid.Row="4" Grid.Column="1"/>
+            <Button Content="=" Click="Calculate" Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="4"/>
+        </Grid>
+    </Grid>
+</Window>

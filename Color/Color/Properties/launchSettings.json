@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Color (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Color (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
