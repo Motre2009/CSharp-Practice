@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="C# LINQ практичні прийоми">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a105c"/>
+      <stop offset="1" stop-color="#7626a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1020" cy="510" r="280" fill="#f0abfc" opacity="0.10"/>
+  <circle cx="160" cy="80" r="170" fill="#38bdf8" opacity="0.08"/>
+  <g transform="translate(90 130)">
+    <rect width="500" height="350" rx="26" fill="#190a36" opacity="0.7" stroke="#c084fc" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="36" y="42" width="150" height="18" rx="9" fill="#c084fc" opacity="0.85"/>
+    <rect x="36" y="88" width="360" height="18" rx="9" fill="#a78bfa" opacity="0.55"/>
+    <rect x="36" y="134" width="280" height="18" rx="9" fill="#f0abfc" opacity="0.55"/>
+    <rect x="36" y="180" width="410" height="18" rx="9" fill="#a78bfa" opacity="0.40"/>
+    <rect x="36" y="226" width="230" height="18" rx="9" fill="#38bdf8" opacity="0.55"/>
+    <rect x="36" y="282" width="180" height="40" rx="12" fill="#c084fc"/>
+    <text x="126" y="309" text-anchor="middle" fill="#1d0b3a" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">LINQ</text>
+  </g>
+  <text x="660" y="218" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800">C# LINQ</text>
+  <text x="664" y="280" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="600">практичні прийоми</text>
+  <g font-family="Consolas, monospace" font-size="25" fill="#f5f3ff">
+    <rect x="660" y="326" width="154" height="48" rx="24" fill="#4c1d95"/>
+    <text x="737" y="358" text-anchor="middle">Where</text>
+    <rect x="828" y="326" width="152" height="48" rx="24" fill="#5b21b6"/>
+    <text x="904" y="358" text-anchor="middle">Select</text>
+    <rect x="994" y="326" width="176" height="48" rx="24" fill="#6d28d9"/>
+    <text x="1082" y="358" text-anchor="middle">OrderBy</text>
+  </g>
+  <text x="662" y="438" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="25">пошук · сортування · фільтрація</text>
+  <text x="90" y="548" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="24">Міні Блог · C#</text>
+</svg>
