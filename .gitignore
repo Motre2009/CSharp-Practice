@@ -17,3 +17,5 @@ packages/
 # Logs
 *.log
 /FirstBlockChain/
+
+/WSChat/
