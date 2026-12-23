@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameProject.Models", "GameProject.Models\GameProject.Models.csproj", "{5E5927D1-B57E-4046-BD36-7A7A52A07254}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5E5927D1-B57E-4046-BD36-7A7A52A07254}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E5927D1-B57E-4046-BD36-7A7A52A07254}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E5927D1-B57E-4046-BD36-7A7A52A07254}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E5927D1-B57E-4046-BD36-7A7A52A07254}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F5A9ED47-ABE8-4DC7-AFB2-7536C5B65DF9}
+	EndGlobalSection
+EndGlobal
