@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Push Notifications</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Push-сповіщення</h1>
+      <p class="subtitle">Реєстрація користувача, підписка та надсилання тестових сповіщень.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Реєстрація користувача</h2>
+      <form id="register-form" novalidate>
+        <label for="name">Ім'я</label>
+        <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+
+        <button type="submit">Зареєструватися</button>
+      </form>
+      <p id="user-info" class="status" aria-live="polite">Користувач ще не зареєстрований.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Підписка на сповіщення</h2>
+      <p class="hint">Після реєстрації натисніть кнопку та дозвольте браузеру показувати сповіщення.</p>
+      <button id="subscribe-button" type="button" disabled>Підписатися на сповіщення</button>
+      <p id="subscribe-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Тестове сповіщення</h2>
+      <label for="title">Заголовок</label>
+      <input id="title" type="text" maxlength="100" value="Тестове сповіщення">
+
+      <label for="body">Текст</label>
+      <textarea id="body" maxlength="500" rows="3">Привіт! Це push-сповіщення з ASP.NET Core.</textarea>
+
+      <label for="url">Посилання при кліку</label>
+      <input id="url" type="text" maxlength="2048" value="/">
+
+      <div class="actions">
+        <button id="send-user-button" type="button" disabled>Надіслати мені</button>
+        <button id="send-all-button" type="button" class="secondary">Надіслати всім</button>
+      </div>
+      <p id="send-status" class="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
