@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HelloWorld.Core/HelloWorld.Core.csproj" />
+  <Project Path="HelloWorld.Tests/HelloWorld.Tests.csproj" />
+</Solution>
