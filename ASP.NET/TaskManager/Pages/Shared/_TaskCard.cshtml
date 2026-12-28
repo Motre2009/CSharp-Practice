@@ -1,0 +1,41 @@
+@model TaskItem
+
+<div class="card border-0 shadow-sm h-100 task-card">
+    <div class="card-body d-flex flex-column p-4">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <a asp-page="/Tasks/Details" asp-route-id="@Model.Id"
+               class="fw-semibold text-decoration-none fs-5">@Model.Title</a>
+            <span class="badge bg-@Model.Status.GetBadgeClass() text-nowrap">
+                @Model.Status.GetDisplayText()
+            </span>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="text-muted small mb-3">@Model.Description</p>
+        }
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-@Model.Priority.GetPriorityBadgeClass()">@Model.Priority</span>
+            @if (Model.Category is not null)
+            {
+                <span class="badge" style="background-color: @Model.Category.Color">@Model.Category.Name</span>
+            }
+            @if (Model.IsOverdue)
+            {
+                <span class="badge bg-danger">Прострочено</span>
+            }
+        </div>
+
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+            <small class="@(Model.IsOverdue ? "text-danger fw-bold" : "text-muted")">
+                <i class="bi bi-calendar3 me-1"></i>
+                @(Model.DueDate.HasValue ? Model.DueDate.Value.ToString("dd.MM.yyyy") : "Без дедлайну")
+            </small>
+            <a asp-page="/Tasks/Edit" asp-route-id="@Model.Id"
+               class="btn btn-sm btn-outline-primary" aria-label="Редагувати задачу">
+                <i class="bi bi-pencil"></i>
+            </a>
+        </div>
+    </div>
+</div>

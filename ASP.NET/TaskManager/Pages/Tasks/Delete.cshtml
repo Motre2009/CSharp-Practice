@@ -1,0 +1,62 @@
+@page "{id:int}"
+@model DeleteModel
+@{
+    ViewData["Title"] = "Видалення задачі";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="d-flex align-items-center mb-4">
+            <a asp-page="./Details" asp-route-id="@Model.Task.Id"
+               class="btn btn-outline-secondary btn-sm me-3" aria-label="Назад до деталей">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <h1 class="mb-0">Видалити задачу?</h1>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <p class="text-muted">Цю дію не можна скасувати.</p>
+
+                <h2 class="h4 mb-3">@Model.Task.Title</h2>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge bg-@Model.Task.Status.GetBadgeClass()">
+                        @Model.Task.Status.GetDisplayText()
+                    </span>
+                    <span class="badge bg-@Model.Task.Priority.GetPriorityBadgeClass()">
+                        @Model.Task.Priority
+                    </span>
+                    @if (Model.Task.Category is not null)
+                    {
+                        <span class="badge" style="background-color: @Model.Task.Category.Color">
+                            @Model.Task.Category.Name
+                        </span>
+                    }
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Task.Description))
+                {
+                    <p class="mb-3" style="white-space: pre-line">@Model.Task.Description</p>
+                }
+
+                <div class="row g-3 mb-4">
+                    <div class="col-auto">
+                        <small class="text-muted d-block">Дедлайн</small>
+                        <div>@(Model.Task.DueDate.HasValue ? Model.Task.DueDate.Value.ToString("dd.MM.yyyy") : "Не вказано")</div>
+                    </div>
+                    <div class="col-auto">
+                        <small class="text-muted d-block">Створено</small>
+                        <div>@Model.Task.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+                    </div>
+                </div>
+
+                <form method="post" class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Видалити задачу
+                    </button>
+                    <a asp-page="./Details" asp-route-id="@Model.Task.Id" class="btn btn-outline-secondary">Скасувати</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
