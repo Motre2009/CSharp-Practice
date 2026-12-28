@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="UserManagement.Core/UserManagement.Core.csproj" />
+  <Project Path="UserManagement.Tests/UserManagement.Tests.csproj" />
+</Solution>
