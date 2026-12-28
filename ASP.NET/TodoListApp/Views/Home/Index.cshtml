@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Список задач";
+    var status = Context.Request.Query["status"].ToString();
+    var sort = Context.Request.Query["sort"].ToString();
+}
+
+<h1 class="mb-4">TodoList</h1>
+
+@await Component.InvokeAsync("TodoCreate")
+
+@await Component.InvokeAsync("TodoList", new { status = status, sort = sort })
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

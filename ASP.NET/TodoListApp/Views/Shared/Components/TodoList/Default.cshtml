@@ -1,0 +1,36 @@
+@model TodoListViewModel
+
+@{
+    var statuses = new[]
+    {
+        (Value: "all", Label: "Усі"),
+        (Value: "active", Label: "Незавершені"),
+        (Value: "completed", Label: "Завершені")
+    };
+    var nextSort = Model.Sort == "date_asc" ? "date_desc" : "date_asc";
+    var sortLabel = Model.Sort == "date_asc" ? "спочатку старі" : "спочатку нові";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="btn-group" role="group" aria-label="Фільтр за статусом">
+        @foreach (var status in statuses)
+        {
+            <a asp-controller="Home" asp-action="Index" asp-route-status="@status.Value" asp-route-sort="@Model.Sort"
+               class="btn btn-sm @(Model.Status == status.Value ? "btn-primary" : "btn-outline-primary")">@status.Label</a>
+        }
+    </div>
+    <a asp-controller="Home" asp-action="Index" asp-route-status="@Model.Status" asp-route-sort="@nextSort"
+       class="btn btn-sm btn-outline-secondary">Сортування: @sortLabel</a>
+</div>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-info">Задач не знайдено.</div>
+}
+else
+{
+    foreach (var item in Model.Items)
+    {
+        @await Component.InvokeAsync("TodoItem", new { item = item })
+    }
+}

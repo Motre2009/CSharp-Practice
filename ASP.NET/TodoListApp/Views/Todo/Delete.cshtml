@@ -1,0 +1,16 @@
+@model TodoItem
+
+@{
+    ViewData["Title"] = "Видалення задачі";
+}
+
+<h1 class="mb-4">Видалення задачі</h1>
+
+<div class="alert alert-warning">
+    Ви впевнені, що хочете видалити задачу <strong>@Model.Title</strong>?
+</div>
+
+<form asp-controller="Todo" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

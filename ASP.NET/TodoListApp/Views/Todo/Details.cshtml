@@ -1,0 +1,15 @@
+@model TodoItem
+
+@{
+    ViewData["Title"] = "Задача #" + Model.Id;
+}
+
+<h1 class="mb-4">Задача #@Model.Id</h1>
+
+@await Component.InvokeAsync("TodoItem", new { item = Model })
+
+<div class="mt-3">
+    <a asp-controller="Todo" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+    <a asp-controller="Todo" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Видалити</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">До списку</a>
+</div>
