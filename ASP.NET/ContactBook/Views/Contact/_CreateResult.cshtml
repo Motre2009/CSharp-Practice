@@ -1,0 +1,14 @@
+@model CreateResultViewModel
+
+@if (Model.Created)
+{
+    <partial name="_CreateForm" model="new Contact()" />
+    <partial name="_SingleRow"
+             model="Model.Contact"
+             view-data="@(new ViewDataDictionary(ViewData) { { "Oob", "afterbegin:#contact-table-body" } })" />
+    <span id="contact-count" hx-swap-oob="true">@Model.Count</span>
+}
+else
+{
+    <partial name="_CreateForm" model="Model.Contact" />
+}

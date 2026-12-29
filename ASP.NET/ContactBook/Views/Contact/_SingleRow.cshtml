@@ -1,0 +1,17 @@
+@model Contact
+@{
+    var oob = ViewData["Oob"] as string;
+}
+
+<tr id="contact-row-@Model.Id" hx-swap-oob="@oob">
+    <td>@Model.Name</td>
+    <td>@(Model.Email ?? "—")</td>
+    <td>@(Model.Phone ?? "—")</td>
+    <td class="text-end text-nowrap">
+        <button type="button"
+                class="btn btn-sm btn-outline-primary"
+                hx-get="@Url.Action("Edit", "Contact", new { id = Model.Id })"
+                hx-target="#contact-row-@Model.Id"
+                hx-swap="outerHTML">Редагувати</button>
+    </td>
+</tr>

@@ -1,0 +1,51 @@
+@model ContactIndexViewModel
+@{
+    ViewData["Title"] = "Контакти";
+}
+
+<div class="d-flex align-items-center gap-3 mb-3">
+    <h1 class="h2 mb-0">Контакти</h1>
+    <span id="search-indicator" class="htmx-indicator loading-indicator">Шукаю...</span>
+</div>
+
+<div class="mb-4">
+    <label for="search-query" class="form-label">Пошук</label>
+    <input id="search-query"
+           type="search"
+           name="query"
+           class="form-control"
+           placeholder="Почніть вводити ім'я..."
+           autocomplete="off"
+           hx-get="@Url.Action("Search", "Contact")"
+           hx-trigger="input changed delay:300ms"
+           hx-target="#contact-table-body"
+           hx-sync="this:replace"
+           hx-indicator="#search-indicator" />
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5 card-title">Новий контакт</h2>
+        <partial name="_CreateForm" model="new Contact()" />
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Ім'я</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th class="text-end">Дії</th>
+            </tr>
+        </thead>
+        <tbody id="contact-table-body">
+            <partial name="_ContactRows" model="Model.Contacts" />
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

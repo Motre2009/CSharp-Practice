@@ -1,0 +1,44 @@
+@model Contact
+
+<tr id="contact-row-@Model.Id" class="table-warning">
+    <td colspan="4">
+        <form asp-controller="Contact"
+              asp-action="Update"
+              asp-route-id="@Model.Id"
+              method="post"
+              hx-put="@Url.Action("Update", "Contact", new { id = Model.Id })"
+              hx-target="#contact-row-@Model.Id"
+              hx-swap="outerHTML"
+              hx-indicator="#save-indicator-@Model.Id"
+              hx-disabled-elt="find .btn-save"
+              class="row g-2 align-items-start">
+            <div class="col-md-4">
+                <label for="edit-name-@Model.Id" class="form-label">Ім'я</label>
+                <input asp-for="Name" id="edit-name-@Model.Id" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label for="edit-email-@Model.Id" class="form-label">Email</label>
+                <input asp-for="Email" id="edit-email-@Model.Id" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label for="edit-phone-@Model.Id" class="form-label">Телефон</label>
+                <input asp-for="Phone" id="edit-phone-@Model.Id" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+            <div class="col-12 d-flex flex-wrap align-items-center gap-2 mt-3">
+                <button type="submit" class="btn btn-sm btn-success btn-save">Зберегти</button>
+                <button type="button"
+                        class="btn btn-sm btn-outline-secondary"
+                        hx-get="@Url.Action("Row", "Contact", new { id = Model.Id })"
+                        hx-target="#contact-row-@Model.Id"
+                        hx-swap="outerHTML">Скасувати</button>
+                <span id="save-indicator-@Model.Id" class="htmx-indicator loading-indicator">
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    Збереження...
+                </span>
+            </div>
+        </form>
+    </td>
+</tr>

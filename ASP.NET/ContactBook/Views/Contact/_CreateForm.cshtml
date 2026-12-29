@@ -1,0 +1,36 @@
+@model Contact
+
+<div id="create-form-wrap">
+    <form asp-controller="Contact"
+          asp-action="Create"
+          method="post"
+          hx-post="@Url.Action("Create", "Contact")"
+          hx-target="#create-form-wrap"
+          hx-swap="outerHTML"
+          hx-indicator="#create-indicator"
+          hx-disabled-elt="find .btn-save"
+          class="row g-2 align-items-start">
+        <div class="col-md-4">
+            <label for="create-name" class="form-label">Ім'я</label>
+            <input asp-for="Name" id="create-name" class="form-control" placeholder="Ім'я" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label for="create-email" class="form-label">Email</label>
+            <input asp-for="Email" id="create-email" class="form-control" placeholder="name@example.com" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label for="create-phone" class="form-label">Телефон</label>
+            <input asp-for="Phone" id="create-phone" class="form-control" placeholder="099-111-22-33" />
+            <span asp-validation-for="Phone" class="text-danger small"></span>
+        </div>
+        <div class="col-12 d-flex align-items-center gap-2 mt-3">
+            <button type="submit" class="btn btn-primary btn-save">Додати контакт</button>
+            <span id="create-indicator" class="htmx-indicator loading-indicator">
+                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                Збереження...
+            </span>
+        </div>
+    </form>
+</div>

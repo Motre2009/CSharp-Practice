@@ -1,0 +1,15 @@
+@model IEnumerable<Contact>
+
+@if (Model.Any())
+{
+    foreach (var contact in Model)
+    {
+        <partial name="_SingleRow" model="contact" />
+    }
+}
+else
+{
+    <tr>
+        <td colspan="4" class="text-center text-muted py-4">Контактів не знайдено.</td>
+    </tr>
+}
